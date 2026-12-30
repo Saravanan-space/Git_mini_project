@@ -18,7 +18,7 @@ jobs:
           test -f index.html && echo "index.html OK"
           test -f style.css && echo "style.css OK" || echo "style.css pending merge"
           test -f calc.js && echo "calc.js OK" || echo "calc.js pending merge"
-          test -f history.js && echo "history.js OK" || echo "history.js pending merge"
+          test -f history.js && echo "history.js OK" || echo "history.js pending merrrge"
 
       - name: Check JS syntax (if present)
         run: |
