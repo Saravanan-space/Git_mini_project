@@ -1,0 +1,162 @@
+:root {
+    --bg: #0f1115;
+    --panel: #181b22;
+    --key: #242936;
+    --key-hover: #2f3647;
+    --op: #2d3a5c;
+    --accent: #4f8cff;
+    --util: #3a3f4b;
+    --text: #f3f4f6;
+    --muted: #9ca3af;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 16px;
+}
+
+.app {
+    display: grid;
+    grid-template-columns: 320px 240px;
+    gap: 16px;
+    max-width: 100%;
+}
+
+.calculator,
+.history {
+    background: var(--panel);
+    border-radius: 16px;
+    padding: 16px;
+    border: 1px solid #262b36;
+}
+
+.display-wrap {
+    background: #0b0d11;
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 12px;
+    text-align: right;
+}
+
+.expression {
+    min-height: 18px;
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+#display {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: var(--text);
+    font-size: 2rem;
+    font-weight: 600;
+    text-align: right;
+    outline: none;
+}
+
+.keys {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.key {
+    height: 54px;
+    border: none;
+    border-radius: 12px;
+    background: var(--key);
+    color: var(--text);
+    font-size: 1.15rem;
+    cursor: pointer;
+    transition: background 0.15s;
+}
+
+.key:hover {
+    background: var(--key-hover);
+}
+
+.key-op {
+    background: var(--op);
+}
+
+.key-util {
+    background: var(--util);
+}
+
+.key-eq {
+    background: var(--accent);
+    font-weight: 700;
+}
+
+.key-zero {
+    grid-column: span 2;
+}
+
+.history {
+    display: flex;
+    flex-direction: column;
+    max-height: 412px;
+}
+
+.history-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.history-head h2 {
+    font-size: 1rem;
+}
+
+.btn-small {
+    background: var(--util);
+    color: var(--text);
+    border: none;
+    border-radius: 8px;
+    padding: 4px 10px;
+    cursor: pointer;
+    font-size: 0.8rem;
+}
+
+#history-list {
+    list-style: none;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+#history-list li {
+    background: #0b0d11;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 0.85rem;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+@media (max-width: 620px) {
+    .app {
+        grid-template-columns: 1fr;
+        width: 100%;
+        max-width: 340px;
+    }
+
+    .history {
+        max-height: 180px;
+    }
+}
